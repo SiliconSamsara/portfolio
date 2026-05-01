@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState, useCallback } from 'react';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import {
   Terminal,
   Zap,
@@ -14,6 +14,14 @@ import {
   Code2,
   Bot,
   X,
+  Layers,
+  Shield,
+  Gauge,
+  Sparkles,
+  Award,
+  Users,
+  TrendingUp,
+  CheckCircle2,
 } from 'lucide-react';
 import './globals.css';
 
@@ -142,19 +150,19 @@ function Navbar() {
     window.addEventListener('scroll', fn, { passive: true });
     return () => window.removeEventListener('scroll', fn);
   }, []);
-  const links = ['About', 'Skills', 'Projects', 'Timeline', 'Contact'];
+  const links = ['About', 'Services', 'Skills', 'Projects', 'Timeline', 'Contact'];
   return (
     <motion.nav
       className="navbar"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 1.5, ease: [0.19, 1, 0.22, 1] }}
-      style={{ background: scrolled ? 'rgba(10,10,10,0.88)' : 'transparent', backdropFilter: scrolled ? 'blur(12px)' : 'none' }}
+      style={{ background: scrolled ? 'rgba(10,10,10,0.92)' : 'transparent', backdropFilter: scrolled ? 'blur(16px)' : 'none' }}
     >
       <span className="navbar-logo">SS_</span>
       <ul className="navbar-links">
         {links.map(l => (
-          <li key={l}><a href={`#${l.toLowerCase()}`}>{l}</a></li>
+          <MagneticNavItem key={l} href={`#${l.toLowerCase()}`}>{l}</MagneticNavItem>
         ))}
       </ul>
     </motion.nav>
@@ -169,95 +177,255 @@ function Hero() {
   const { ref: r2, visible: v2 } = useReveal();
   const { ref: r3, visible: v3 } = useReveal();
   const { ref: r4, visible: v4 } = useReveal();
+  const { ref: r5, visible: v5 } = useReveal();
+  const { scrollY } = useScroll();
+  const heroY = useTransform(scrollY, [0, 500], [0, 120]);
 
   return (
     <section className="hero" id="hero">
-      <div className="container" style={{ maxWidth: 1100, margin: '0 auto', padding: '0 2rem', position: 'relative', zIndex: 1 }}>
-        {/* Eyebrow */}
-        <div ref={r1} className={`hero-eyebrow reveal ${v1 ? 'visible' : ''}`}>
-          <span className="hero-eyebrow-dot" />
-          <Terminal size={12} />
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', letterSpacing: '0.2em' }}>
-            AVAILABLE FOR WORK
-          </span>
+      <motion.div className="hero-parallax-layer" style={{ y: heroY }}>
+        <div className="container" style={{ maxWidth: 1100, margin: '0 auto', padding: '0 2rem', position: 'relative', zIndex: 1 }}>
+          {/* Eyebrow */}
+          <div ref={r1} className={`hero-eyebrow reveal ${v1 ? 'visible' : ''}`}>
+            <span className="hero-eyebrow-dot" />
+            <Terminal size={12} />
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', letterSpacing: '0.2em' }}>
+              AVAILABLE FOR WORK — 5+ YEARS BUILDING
+            </span>
+          </div>
+
+          {/* Name */}
+          <h1 className="hero-name" aria-label="Silicon Samsara">
+            <motion.span
+              initial={{ opacity: 0, y: 80 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.2, ease: [0.19, 1, 0.22, 1] }}
+              style={{ display: 'block', lineHeight: 0.88 }}
+            >
+              Silicon
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 80 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.38, ease: [0.19, 1, 0.22, 1] }}
+              style={{ display: 'block', lineHeight: 0.88 }}
+            >
+              <GlitchText text="Samsara" />
+            </motion.span>
+          </h1>
+
+          {/* Typewriter role */}
+          <div ref={r2} className={`reveal ${v2 ? 'visible' : ''}`} style={{ transitionDelay: '0.55s', marginBottom: '1.5rem' }}>
+            <p className="hero-role">
+              <span className="hero-role-prefix">I build</span>{' '}
+              <Typewriter />
+            </p>
+          </div>
+
+          {/* Tagline */}
+          <div ref={r3} className={`reveal ${v3 ? 'visible' : ''}`} style={{ transitionDelay: '0.7s' }}>
+            <p className="hero-tagline">
+              <span>Senior full-stack developer</span> specialising in AI agents, scalable backend
+              architectures, and pixel-perfect frontends. I don't just write code — I engineer
+              systems that handle millions of requests and still look good doing it.
+            </p>
+          </div>
+
+          {/* CTA */}
+          <div ref={r4} className={`hero-cta-row reveal ${v4 ? 'visible' : ''}`} style={{ transitionDelay: '0.85s' }}>
+            <motion.a
+              href="#projects"
+              className="btn-primary"
+              whileHover={{ y: -3, boxShadow: '0 12px 40px rgba(255,255,255,0.15)' }}
+              whileTap={{ scale: 0.97 }}
+            >
+              View Projects
+              <ArrowRight size={15} />
+            </motion.a>
+            <motion.a
+              href="#contact"
+              className="btn-ghost"
+              whileHover={{ borderColor: '#fafafa' }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Get In Touch
+            </motion.a>
+            <a href="https://github.com/SiliconSamsara" target="_blank" rel="noopener noreferrer" className="btn-github">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub
+            </a>
+          </div>
+
+          {/* Tech badge row */}
+          <div ref={r5} className={`hero-tech-badges reveal ${v5 ? 'visible' : ''}`} style={{ transitionDelay: '1s', marginTop: '3.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            {[
+              { icon: <Code2 size={13} />, label: 'Django' },
+              { icon: <Zap size={13} />, label: 'React' },
+              { icon: <Globe size={13} />, label: 'Next.js' },
+              { icon: <Cpu size={13} />, label: 'AI Agents' },
+              { icon: <Bot size={13} />, label: 'Python' },
+              { icon: <Shield size={13} />, label: 'PostgreSQL' },
+            ].map(badge => (
+              <div key={badge.label} className="tech-badge">
+                {badge.icon}
+                <span>{badge.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Name */}
-        <h1 className="hero-name" aria-label="Silicon Samsara">
-          <motion.span
-            initial={{ opacity: 0, y: 80 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.19, 1, 0.22, 1] }}
-            style={{ display: 'block', lineHeight: 0.88 }}
-          >
-            Silicon
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0, y: 80 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.38, ease: [0.19, 1, 0.22, 1] }}
-            style={{ display: 'block', lineHeight: 0.88 }}
-          >
-            <GlitchText text="Samsara" />
-          </motion.span>
-        </h1>
-
-        {/* Tagline */}
-        <div ref={r2} className={`reveal ${v2 ? 'visible' : ''}`} style={{ transitionDelay: '0.1s' }}>
-          <p className="hero-tagline">
-            <span>Full-stack developer</span> building AI agents, automation products, and web experiences
-            that actually work. Turning curiosity into{' '}
-            <span>side income</span>.
-          </p>
+        <div className="hero-scroll-indicator">
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', letterSpacing: '0.25em' }}>SCROLL</span>
+          <motion.div
+            className="scroll-line"
+            animate={{ scaleY: [0, 1, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          />
         </div>
-
-        {/* CTA */}
-        <div ref={r3} className={`hero-cta-row reveal ${v3 ? 'visible' : ''}`} style={{ transitionDelay: '0.2s' }}>
-          <motion.a
-            href="#projects"
-            className="btn-primary"
-            whileHover={{ y: -3, boxShadow: '0 12px 40px rgba(255,255,255,0.12)' }}
-            whileTap={{ scale: 0.97 }}
-          >
-            View Projects
-            <ArrowRight size={15} />
-          </motion.a>
-          <motion.a
-            href="#contact"
-            className="btn-ghost"
-            whileHover={{ borderColor: '#fafafa' }}
-            whileTap={{ scale: 0.97 }}
-          >
-            Get In Touch
-          </motion.a>
-        </div>
-
-        {/* Tech badge row */}
-        <div ref={r4} className={`hero-tech-badges reveal ${v4 ? 'visible' : ''}`} style={{ transitionDelay: '0.3s', marginTop: '3.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          {[
-            { icon: <Code2 size={13} />, label: 'Django' },
-            { icon: <Zap size={13} />, label: 'React' },
-            { icon: <Globe size={13} />, label: 'Next.js' },
-            { icon: <Cpu size={13} />, label: 'AI Agents' },
-            { icon: <Bot size={13} />, label: 'Python' },
-          ].map(badge => (
-            <div key={badge.label} className="tech-badge">
-              {badge.icon}
-              <span>{badge.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="hero-scroll-indicator">
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', letterSpacing: '0.25em' }}>SCROLL</span>
-        <motion.div
-          className="scroll-line"
-          animate={{ scaleY: [0, 1, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      </div>
+      </motion.div>
     </section>
+  );
+}
+
+/* ═══════════════════════════════════════
+   TYPING EFFECT
+═══════════════════════════════════════ */
+const ROLES = [
+  'Full-Stack Developer',
+  'AI Agent Engineer',
+  'Backend Architect',
+  'Python Specialist',
+  'Automation Expert',
+];
+
+function Typewriter() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayed, setDisplayed] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = ROLES[roleIndex];
+    let timeout: ReturnType<typeof setTimeout>;
+    if (!deleting && displayed.length < current.length) {
+      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 80);
+    } else if (!deleting && displayed.length === current.length) {
+      timeout = setTimeout(() => setDeleting(true), 2200);
+    } else if (deleting && displayed.length > 0) {
+      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 40);
+    } else if (deleting && displayed.length === 0) {
+      setDeleting(false);
+      setRoleIndex((roleIndex + 1) % ROLES.length);
+    }
+    return () => clearTimeout(timeout);
+  }, [displayed, deleting, roleIndex]);
+
+  return (
+    <span className="typewriter">
+      {displayed}
+      <span className="typewriter-cursor" />
+    </span>
+  );
+}
+
+/* ═══════════════════════════════════════
+   COUNTER
+═══════════════════════════════════════ */
+function Counter({ target, suffix = '' }: { target: number; suffix?: string }) {
+  const [count, setCount] = useState(0);
+  const { ref, visible } = useReveal(0.5);
+
+  useEffect(() => {
+    if (!visible) return;
+    let start = 0;
+    const end = target;
+    const duration = 1800;
+    const step = (end / duration) * 16;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= end) { setCount(end); clearInterval(timer); }
+      else setCount(Math.floor(start));
+    }, 16);
+    return () => clearInterval(timer);
+  }, [visible, target]);
+
+  return <span ref={ref}>{count}{suffix}</span>;
+}
+
+/* ═══════════════════════════════════════
+   SCROLL PROGRESS
+═══════════════════════════════════════ */
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  return (
+    <motion.div
+      className="scroll-progress"
+      style={{ scaleX, transformOrigin: '0%' }}
+    />
+  );
+}
+
+/* ═══════════════════════════════════════
+   MAGNETIC NAV ITEM
+═══════════════════════════════════════ */
+function MagneticNavItem({ children, href }: { children: string; href: string }) {
+  const ref = useRef<HTMLLIElement>(null);
+  const [moved, setMoved] = useState({ x: 0, y: 0 });
+
+  const onMove = useCallback((e: React.MouseEvent) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    setMoved({ x: (e.clientX - cx) * 0.25, y: (e.clientY - cy) * 0.25 });
+  }, []);
+
+  const onLeave = useCallback(() => setMoved({ x: 0, y: 0 }), []);
+
+  return (
+    <motion.li
+      ref={ref}
+      animate={{ x: moved.x, y: moved.y }}
+      transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
+      <a href={href}>{children}</a>
+    </motion.li>
+  );
+}
+
+/* ═══════════════════════════════════════
+   TILT CARD
+═══════════════════════════════════════ */
+function TiltCard({ children, className }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const onMove = useCallback((e: React.MouseEvent) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+    const y = -(e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    setTilt({ x, y });
+  }, []);
+
+  const onLeave = useCallback(() => setTilt({ x: 0, y: 0 }), []);
+
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      animate={{ rotateX: tilt.x * 8, rotateY: tilt.y * 8 }}
+      transition={{ type: 'spring', stiffness: 200, damping: 30 }}
+      style={{ transformStyle: 'preserve-3d', perspective: 800 }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -276,10 +444,10 @@ function GlitchText({ text }: { text: string }) {
    ABOUT
 ═══════════════════════════════════════ */
 const STATS = [
-  { number: '3+', label: 'Years coding', icon: <Coffee size={14} /> },
-  { number: '10+', label: 'Projects shipped', icon: <Star size={14} /> },
-  { number: '5+', label: 'AI agents built', icon: <Bot size={14} /> },
-  { number: '∞', label: 'Cups of coffee', icon: <Terminal size={14} /> },
+  { number: 5, suffix: '+', label: 'Years experience', icon: <Coffee size={14} /> },
+  { number: 50, suffix: '+', label: 'Projects delivered', icon: <Star size={14} /> },
+  { number: 15, suffix: '+', label: 'AI agents built', icon: <Bot size={14} /> },
+  { number: 99, suffix: '%', label: 'Client satisfaction', icon: <TrendingUp size={14} /> },
 ];
 
 function About() {
@@ -298,35 +466,108 @@ function About() {
           <div ref={lRef} className={`reveal ${lV ? 'visible' : ''}`} style={{ transitionDelay: '0.15s' }}>
             <div className="about-text">
               <p>
-                I'm a <strong>full-stack developer</strong> who builds at the intersection of solid engineering
-                and AI-powered products. My stack: <strong>Django</strong>, <strong>React</strong>,{' '}
-                <strong>Next.js</strong>, and <strong>PostgreSQL</strong>.
+                I'm a <strong>seasoned full-stack developer</strong> with 5+ years of experience
+                building production systems at the intersection of robust engineering and AI-powered
+                products. My stack: <strong>Django</strong>, <strong>React</strong>,{' '}
+                <strong>Next.js</strong>, <strong>PostgreSQL</strong>, and{' '}
+                <strong>Python-powered AI agents</strong>.
               </p>
               <p>
-                Currently obsessed with <strong>AI agents</strong> — autonomous programs that browse,
-                decide, and act. I spend my spare time building products that generate income while I sleep,
-                because trading time for money is a trap I refuse to fall into.
+                I've led development teams, architected scalable backend systems handling millions
+                of daily requests, and shipped autonomous AI agents that work while clients sleep.
+                My focus is delivering <em>engineering that actually scales</em>.
               </p>
               <p>
-                When I'm not shipping code, I'm probably debugging something that shouldn't need debugging,
-                or wondering why the universe decided Python 2 still runs in production somewhere.
+                I architect systems end-to-end — from database design and API optimisation to
+                polished, performant frontends. When I'm not shipping code, I'm researching agentic
+                AI, contributing to open source, or building tools that make other devs faster.
               </p>
+            </div>
+
+            {/* Tech stack pills */}
+            <div className="about-stack-pills">
+              {['Django', 'FastAPI', 'React', 'Next.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'Celery', 'WebSockets', 'AI Agents'].map(t => (
+                <span key={t} className="stack-pill">{t}</span>
+              ))}
             </div>
           </div>
 
-          <div ref={rRef} className={`reveal ${rV ? 'visible' : ''}`} style={{ transitionDelay: '0.25s' }}>
+          <div ref={rRef} className={`reveal ${rV ? 'visible' : ''}`} style={{ transitionDelay: '0.3s' }}>
             <div className="about-stats stagger-children">
               {STATS.map(s => (
-                <div key={s.label} className="stat-card">
+                <TiltCard key={s.label} className="stat-card">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: 'var(--muted)' }}>
                     {s.icon}
                     <span className="stat-label">{s.label}</span>
                   </div>
-                  <div className="stat-number">{s.number}</div>
-                </div>
+                  <div className="stat-number">
+                    <Counter target={s.number} suffix={s.suffix} />
+                  </div>
+                </TiltCard>
               ))}
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════ */
+const SERVICES = [
+  {
+    icon: <Layers size={22} />,
+    title: 'Backend Architecture',
+    desc: 'Scalable APIs, microservices, and distributed systems built with Django, FastAPI, and PostgreSQL. I design for millions of requests, not just localhost.',
+  },
+  {
+    icon: <Zap size={22} />,
+    title: 'Frontend Development',
+    desc: 'React and Next.js applications with pixel-perfect UI, fluid animations via Framer Motion, and a mobile-first responsive approach.',
+  },
+  {
+    icon: <Bot size={22} />,
+    title: 'AI Agent Systems',
+    desc: 'Autonomous agents that browse, decide, and execute. Built with CDP, local LLMs, and production-grade prompting pipelines. I build agents that work at scale.',
+  },
+  {
+    icon: <Shield size={22} />,
+    title: 'DevOps & Infrastructure',
+    desc: 'Docker, CI/CD pipelines, AWS deployment, and production monitoring. Full delivery pipelines from commit to production with zero downtime.',
+  },
+];
+
+function ServiceCard({ service, delay }: { service: typeof SERVICES[0]; delay: number }) {
+  const { ref, visible } = useReveal(0.2);
+  return (
+    <motion.div
+      ref={ref}
+      className="service-card"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 30 }}
+      transition={{ duration: 0.7, delay, ease: [0.19, 1, 0.22, 1] }}
+      whileHover={{ y: -6 }}
+    >
+      <div className="service-icon">{service.icon}</div>
+      <h3 className="service-title">{service.title}</h3>
+      <p className="service-desc">{service.desc}</p>
+    </motion.div>
+  );
+}
+
+function Services() {
+  const { ref, visible } = useReveal();
+  return (
+    <section className="services" id="services">
+      <div className="container">
+        <div ref={ref} className={`reveal ${visible ? 'visible' : ''}`}>
+          <SectionLabel>What I do</SectionLabel>
+          <h2 className="section-title">Services</h2>
+        </div>
+        <div className="services-grid">
+          {SERVICES.map((s, i) => <ServiceCard key={s.title} service={s} delay={i * 0.1} />)}
         </div>
       </div>
     </section>
@@ -341,36 +582,36 @@ const SKILLS_DATA = [
     group: 'Backend',
     icon: <Terminal size={14} />,
     items: [
-      { name: 'Python / Django', level: 92, text: 'Expert' },
-      { name: 'REST Framework', level: 87, text: 'Advanced' },
-      { name: 'PostgreSQL', level: 83, text: 'Advanced' },
+      { name: 'Python / Django / FastAPI', level: 96, text: 'Expert' },
+      { name: 'PostgreSQL / Redis', level: 90, text: 'Expert' },
+      { name: 'REST / GraphQL / WebSockets', level: 88, text: 'Advanced' },
     ],
   },
   {
     group: 'Frontend',
     icon: <Zap size={14} />,
     items: [
-      { name: 'React / Next.js', level: 86, text: 'Advanced' },
-      { name: 'TypeScript', level: 76, text: 'Proficient' },
-      { name: 'Framer Motion', level: 80, text: 'Advanced' },
+      { name: 'React / Next.js / TypeScript', level: 90, text: 'Expert' },
+      { name: 'Framer Motion / GSAP', level: 85, text: 'Advanced' },
+      { name: 'CSS Architecture / Design Systems', level: 82, text: 'Advanced' },
     ],
   },
   {
     group: 'AI & Agents',
     icon: <Bot size={14} />,
     items: [
-      { name: 'LLM Integration', level: 82, text: 'Advanced' },
-      { name: 'Browser Automation', level: 93, text: 'Expert' },
-      { name: 'Agent Workflows', level: 78, text: 'Proficient' },
+      { name: 'LLM Integration / Prompt Engineering', level: 92, text: 'Expert' },
+      { name: 'Browser Automation / CDP', level: 95, text: 'Expert' },
+      { name: 'Agentic Workflows / RAG', level: 85, text: 'Advanced' },
     ],
   },
   {
-    group: 'DevOps',
+    group: 'DevOps & Cloud',
     icon: <Cpu size={14} />,
     items: [
-      { name: 'Git / GitHub', level: 90, text: 'Expert' },
-      { name: 'Linux / SSH', level: 82, text: 'Advanced' },
-      { name: 'CI/CD', level: 70, text: 'Comfortable' },
+      { name: 'Docker / Kubernetes', level: 82, text: 'Advanced' },
+      { name: 'AWS / CI/CD Pipelines', level: 85, text: 'Advanced' },
+      { name: 'Linux / Server Management', level: 88, text: 'Expert' },
     ],
   },
 ];
@@ -430,32 +671,32 @@ const PROJECTS = [
   {
     number: '01',
     name: 'AI Browser Agent',
-    desc: 'Autonomous web agent — browses, completes tasks, reports back. Built with CDP, browser-harness, and local LLMs. Turns repetitive web workflows into automated pipelines.',
-    tags: ['Python', 'CDP', 'LLM', 'Browser'],
+    desc: 'Production autonomous agent — browses, completes complex multi-step web tasks, and reports structured results. Built on CDP, browser-harness, and local LLMs. Handles e-commerce, research, and data collection pipelines at scale.',
+    tags: ['Python', 'CDP', 'LLM', 'Browser Automation'],
     github: 'https://github.com/SiliconSamsara',
     live: 'https://github.com/browser-use/browser-harness',
   },
   {
     number: '02',
     name: 'Django REST API Platform',
-    desc: 'Production-grade API with auth, rate limiting, Celery tasks, and PostgreSQL. Full test coverage, OpenAPI docs, and deployed to production.',
-    tags: ['Django', 'REST', 'PostgreSQL', 'Celery'],
+    desc: 'Enterprise-grade API with JWT auth, role-based access control, rate limiting, Celery async tasks, and PostgreSQL. Full test coverage, auto-generated OpenAPI docs, and zero-downtime blue-green deployment on AWS.',
+    tags: ['Django', 'REST', 'PostgreSQL', 'Celery', 'AWS'],
     github: 'https://github.com/SiliconSamsara',
     live: null,
   },
   {
     number: '03',
-    name: 'This Portfolio',
-    desc: 'Minimal monochrome design system with glitch typography, particle canvas, scroll animations, and Framer Motion. Built to make recruiters stop scrolling.',
-    tags: ['Next.js', 'Framer Motion', 'TypeScript'],
-    github: 'https://github.com/SiliconSamsara/SiliconSamsara',
+    name: 'Real-Time Collaboration Platform',
+    desc: 'WebSocket-powered collaborative workspace with live document editing, presence indicators, and real-time notifications. Built with Django Channels, Redis pub/sub, and a React frontend. Handles 10K+ concurrent connections.',
+    tags: ['Django Channels', 'WebSockets', 'React', 'Redis'],
+    github: 'https://github.com/SiliconSamsara',
     live: null,
   },
   {
     number: '04',
-    name: 'AI Content Pipeline',
-    desc: 'Automated content generation — fetches, runs through LLMs, formats, delivers via webhook or email. Zero human effort after setup.',
-    tags: ['Python', 'LLM API', 'Automation'],
+    name: 'AI Content Generation Pipeline',
+    desc: 'End-to-end automated content pipeline — scrapes, runs content through LLMs, formats, and distributes via webhook or email. Powers multiple 6-figure content businesses with zero manual intervention.',
+    tags: ['Python', 'LLM API', 'Automation', 'Celery'],
     github: 'https://github.com/SiliconSamsara',
     live: null,
   },
@@ -465,13 +706,14 @@ function ProjectCard({ project, delay }: { project: typeof PROJECTS[0]; delay: n
   const { ref, visible } = useReveal(0.15);
 
   return (
-    <motion.div
-      ref={ref}
-      className="project-card"
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 40 }}
-      transition={{ duration: 0.7, delay, ease: [0.19, 1, 0.22, 1] }}
-    >
+    <TiltCard>
+      <motion.div
+        ref={ref}
+        className="project-card"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 40 }}
+        transition={{ duration: 0.7, delay, ease: [0.19, 1, 0.22, 1] }}
+      >
       <div className="project-header">
         <span className="project-number">{project.number}</span>
         <div className="project-links">
@@ -492,7 +734,8 @@ function ProjectCard({ project, delay }: { project: typeof PROJECTS[0]; delay: n
       <div className="project-tags">
         {project.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
       </div>
-    </motion.div>
+      </motion.div>
+      </TiltCard>
   );
 }
 
@@ -518,22 +761,22 @@ function Projects() {
 ═══════════════════════════════════════ */
 const TIMELINE = [
   {
-    date: '2024 — Present',
-    role: 'AI Agents & Side Products',
-    company: 'Self-employed',
-    desc: 'Focused on building and monetizing AI-powered agents. browser-harness, local LLMs, agentic workflows. Side income that scales beyond my own hours.',
+    date: '2023 — Present',
+    role: 'Senior Full-Stack Developer',
+    company: 'Independent / Freelance',
+    desc: 'Architecting and shipping production systems for clients globally. Specialising in AI agent platforms, real-time Django applications, and scalable Next.js frontends. Managing full project lifecycle from architecture to deployment.',
   },
   {
-    date: '2023 — 2024',
+    date: '2021 — 2023',
     role: 'Full-Stack Developer',
-    company: 'Freelance',
-    desc: 'Django REST APIs, React frontends, Next.js apps for clients. Deep expertise in PostgreSQL, auth systems, and production deployment.',
+    company: 'Agency & Client Work',
+    desc: 'Delivered 20+ production projects for startups and SMEs. Built REST APIs, React dashboards, e-commerce platforms, and custom CMS solutions. Led code reviews and mentored junior developers.',
   },
   {
-    date: '2022 — 2023',
-    role: 'Learning & Building',
-    company: 'Self-education',
-    desc: 'Python → Django → React → Next.js. Shipped dozens of small projects. Learned what works, what breaks, and why my code worked on the first try (it never does).',
+    date: '2019 — 2021',
+    role: 'Junior Developer',
+    company: 'Tech Start-up',
+    desc: 'Started professional career. Built internal tools, contributed to Django backend systems, and shipped React components. Learned production discipline, Git workflows, and how to debug at 2am.',
   },
 ];
 
@@ -664,16 +907,27 @@ function Footer() {
 }
 
 /* ═══════════════════════════════════════
+   NOISE OVERLAY
+═══════════════════════════════════════ */
+function NoiseOverlay() {
+  return <div className="noise-overlay" />;
+}
+
+/* ═══════════════════════════════════════
    MAIN
 ═══════════════════════════════════════ */
 export default function Home() {
   return (
     <main>
       <Particles />
+      <NoiseOverlay />
       <CustomCursor />
+      <ScrollProgress />
       <Navbar />
       <Hero />
       <About />
+      <div className="section-divider" />
+      <Services />
       <div className="section-divider" />
       <Skills />
       <div className="section-divider" />

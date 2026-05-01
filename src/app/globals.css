@@ -1,5 +1,56 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--fg);
+  z-index: 9998;
+  transform-origin: 0%;
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Hero parallax gradient */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40vh;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Gradient orbs */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
 :root {
   --bg: #0a0a0a;
   --fg: #fafafa;
@@ -215,6 +266,12 @@ button {
   overflow: hidden;
 }
 
+.hero-parallax-layer {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
 .hero-content {
   max-width: 1100px;
   margin: 0 auto;
@@ -264,7 +321,7 @@ button {
   font-size: clamp(1rem, 2.5vw, 1.4rem);
   font-weight: 300;
   color: var(--muted);
-  max-width: 520px;
+  max-width: 600px;
   line-height: 1.6;
   margin-bottom: 3rem;
 }
@@ -272,6 +329,63 @@ button {
 .hero-tagline span {
   color: var(--fg);
   font-weight: 500;
+}
+
+.hero-role {
+  font-family: var(--font-sans);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-role-prefix {
+  color: var(--muted);
+}
+
+.typewriter {
+  color: var(--fg);
+  font-weight: 600;
+  border-right: 2px solid var(--fg);
+  padding-right: 4px;
+  min-width: 12ch;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--fg);
+  margin-left: 2px;
+  animation: blink 0.8s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.btn-github {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.btn-github:hover {
+  border-color: var(--fg);
+  background: rgba(255,255,255,0.03);
 }
 
 .hero-cta-row {
@@ -417,6 +531,73 @@ button {
   100% { transform: translate(0); }
 }
 
+/* Services */
+.services {
+  position: relative;
+  padding: 8rem 2rem;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.015) 50%, transparent 100%);
+}
+
+.services-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.service-card {
+  background: var(--bg);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--fg) 0%, transparent 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-card:hover {
+  background: #111;
+}
+
+.service-icon {
+  color: var(--fg);
+  opacity: 0.8;
+}
+
+.service-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.service-desc {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
 /* About */
 .about {
   position: relative;
@@ -428,7 +609,7 @@ button {
   max-width: 1100px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: 6rem;
   align-items: start;
 }
@@ -445,6 +626,29 @@ button {
   font-weight: 500;
 }
 
+.about-stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.stack-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.stack-pill:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
 .about-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -456,6 +660,7 @@ button {
 .stat-card {
   background: var(--bg);
   padding: 2rem;
+  cursor: default;
 }
 
 .stat-number {
